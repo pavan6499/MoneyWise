@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoneyWise • Student money tracker</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar">
+<strong class="brand"><i data-icon="wallet"></i>MoneyWise</strong>
+<nav><button data-page="dashboard" class="active"><i data-icon="grid"></i> Dashboard</button><button data-page="history"><i data-icon="list"></i> Transactions</button></nav>
+<button class="primary" id="add"><i data-icon="plus"></i>Add entry</button>
+</div></header>
+<main class="wrap">
+<div class="line intro"><h1 id="title">Dashboard</h1><button id="clear">Clear sample data</button></div>
+<p role="alert" id="warning" hidden></p>
+<section id="overview">
+<div class="stats" id="stats"></div>
+<div class="panels">
+<article><div class="line"><h2>Spending by category</h2><select id="period" aria-label="Spending chart period"><option>All time</option><option>This week</option><option>This month</option></select></div>
+<div id="breakdown"></div><div class="tip" id="share"></div></article>
+<article><div class="line"><h2>Savings goal</h2><button class="link" id="editGoal"></button></div>
+<div id="goal"></div><div class="tip" id="pace"></div></article>
+</div></section>
+<article id="ledger"><div class="line"><h2 id="heading">Recent transactions</h2><button class="link" id="all">View all <i data-icon="right"></i></button></div>
+<div id="filters" hidden>
+<label>Search<input type="search" id="query" placeholder="Note or category"></label>
+<label>Category<select id="filter"></select></label>
+<label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><button class="link" id="reset">Reset</button>
+</div>
+<div id="rows"></div></article>
+<footer>Stored in this browser only</footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+<form id="form">
+<div class="line"><h2 id="dialogTitle"></h2><button type="button" aria-label="Close" id="close"><i data-icon="x"></i></button></div>
+<div id="fields"></div>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="submit">Save</button></div>
+</form></dialog>
+<script src="app.js"></script>
+</html>
